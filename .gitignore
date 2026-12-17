@@ -27,3 +27,6 @@ Thumbs.db
 # Tooling caches
 .eslintcache
 .trae-html-share-packages/
+
+# GitHub CLI credentials (contains access token)
+.ghconfig/
