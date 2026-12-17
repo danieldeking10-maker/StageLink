@@ -1,0 +1,239 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   StageLink Design System
+   Brand: deep plum + antique gold on a warm cream canvas.
+   ========================================================================== */
+
+@theme {
+  /* Brand — deep plum / aubergine */
+  --color-plum-50: #f6f1f8;
+  --color-plum-100: #ebdff0;
+  --color-plum-200: #d5bce0;
+  --color-plum-300: #b892c9;
+  --color-plum-400: #9a68b1;
+  --color-plum-500: #7d4796;
+  --color-plum-600: #63357a;
+  --color-plum-700: #4d2760;
+  --color-plum-800: #3b1b47;
+  --color-plum-900: #2d1336;
+  --color-plum-950: #1c0b22;
+
+  /* Accent — antique gold */
+  --color-gold-50: #fdf9ef;
+  --color-gold-100: #f9f0d8;
+  --color-gold-200: #f2dfab;
+  --color-gold-300: #e8ce86;
+  --color-gold-400: #dab95f;
+  --color-gold-500: #c9a34e;
+  --color-gold-600: #ab8232;
+  --color-gold-700: #866126;
+  --color-gold-800: #5f451c;
+  --color-gold-900: #3d2c13;
+
+  /* Warm neutral canvas */
+  --color-cream-50: #fdfcf9;
+  --color-cream-100: #faf7f1;
+  --color-cream-200: #f3eee3;
+  --color-cream-300: #e9e2d3;
+
+  /* Ink */
+  --color-ink-900: #211427;
+  --color-ink-800: #33223a;
+  --color-ink-700: #4a3b50;
+  --color-ink-600: #635668;
+  --color-ink-500: #857886;
+  --color-ink-400: #a79ba7;
+
+  --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-xl2: 1.125rem;
+
+  --shadow-soft: 0 1px 2px rgb(33 20 39 / 0.04), 0 8px 24px -12px rgb(33 20 39 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(33 20 39 / 0.05), 0 18px 40px -20px rgb(33 20 39 / 0.28);
+  --shadow-gold: 0 10px 30px -12px rgb(201 163 78 / 0.55);
+}
+
+/* ==========================================================================
+   Canvas atmosphere — no flat background colours anywhere.
+   Layered opaque gradient washes, brand glows and a fine paper grain.
+   `.canvas-texture` for page / dashboard roots, `.texture-paper` for
+   full-bleed sections.
+   ========================================================================== */
+
+:root {
+  --sl-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)' opacity='0.18'/%3E%3C/svg%3E");
+
+  /* Opaque multi-stop washes that replace flat background colours. */
+  --sl-wash: linear-gradient(
+    168deg,
+    #fefdfa 0%,
+    #fbf8f2 28%,
+    #f7f3ea 56%,
+    #f2ece0 80%,
+    #ece4d5 100%
+  );
+  --sl-wash-soft: linear-gradient(180deg, #fcfaf5 0%, #f7f3ea 55%, #f3eee3 100%);
+
+  /* Page / dashboard canvas: white sheen + brand glows over the wash + grain. */
+  --sl-canvas: radial-gradient(70rem 30rem at 6% 6%, rgb(255 255 255 / 0.55), transparent 60%),
+    radial-gradient(50rem 34rem at 4% -16%, rgb(201 163 78 / 0.12), transparent 58%),
+    radial-gradient(44rem 32rem at 102% -10%, rgb(125 71 150 / 0.1), transparent 56%),
+    radial-gradient(60rem 40rem at 50% 116%, rgb(77 39 96 / 0.06), transparent 62%), var(--sl-wash),
+    var(--sl-grain);
+
+  /* Section treatment: light sheen over a soft wash + grain. */
+  --sl-paper: radial-gradient(80% 120% at 0% 0%, rgb(255 255 255 / 0.5), transparent 62%),
+    var(--sl-wash-soft), var(--sl-grain);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-cream-300);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-image: var(--sl-canvas);
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+    background-size: auto, auto, auto, auto, auto, 160px 160px;
+    background-blend-mode: normal, normal, normal, normal, normal, multiply;
+    background-attachment: fixed, fixed, fixed, fixed, fixed, scroll;
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    color: var(--color-ink-900);
+  }
+
+  ::selection {
+    background: var(--color-gold-200);
+    color: var(--color-plum-900);
+  }
+
+  /* Consistent, unobtrusive scrollbars */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--color-plum-400) 45%, transparent);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--color-plum-500) 60%, transparent);
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  .brand-gradient {
+    background-image: linear-gradient(135deg, #4d2760 0%, #3b1b47 45%, #2d1336 100%);
+  }
+
+  .gold-text {
+    background-image: linear-gradient(96deg, #e8ce86 0%, #c9a34e 45%, #f2dfab 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hairline {
+    background-image: linear-gradient(90deg, transparent, #c9a34e 20%, #e8ce86 50%, #c9a34e 80%, transparent);
+  }
+
+  /* Hides the horizontal scrollbar on scroll-snap chip rails */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .focus-ring {
+    outline: none;
+  }
+  .focus-ring:focus-visible {
+    box-shadow: 0 0 0 2px var(--color-cream-100), 0 0 0 4px var(--color-gold-500);
+  }
+}
+
+@layer utilities {
+  /* Page / dashboard canvas: layered washes, brand glows and paper grain. */
+  .canvas-texture {
+    background-image: var(--sl-canvas);
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+    background-size: auto, auto, auto, auto, auto, 160px 160px;
+    background-blend-mode: normal, normal, normal, normal, normal, multiply;
+  }
+
+  /* Full-bleed sections: soft wash + grain instead of a flat fill. */
+  .texture-paper {
+    background-image: var(--sl-paper);
+    background-repeat: no-repeat, no-repeat, repeat;
+    background-size: auto, auto, 160px 160px;
+    background-blend-mode: normal, normal, multiply;
+  }
+
+  .animate-rise {
+    animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-fade {
+    animation: fade 0.3s ease-out both;
+  }
+  .animate-pop {
+    animation: pop 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
